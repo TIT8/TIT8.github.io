@@ -1,4 +1,4 @@
-Personal documents that can be shared (maybe outdated too).
+Personal documents that can be shared (the CV might be not up to date with the "present" date).
 
 <!-- FILE_LIST:START -->
 - [Curriculum_Vitae.pdf](Curriculum_Vitae.pdf)
