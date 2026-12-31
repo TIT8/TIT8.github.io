@@ -6,7 +6,6 @@
 - [Master_Thesis.pdf](Master_Thesis.pdf)
 - [Trevi_tech_feeder_en.pdf](Trevi_tech_feeder_en.pdf)
 - [Trevi_tech_feeder_it.pdf](Trevi_tech_feeder_it.pdf)
-- [index.html](index.html)
 <!-- FILE_LIST:END -->
 
 
