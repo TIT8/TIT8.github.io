@@ -28,7 +28,7 @@ jobs:
 
           root = pathlib.Path(".")
           skip_dirs = {".git", ".github", "node_modules"}
-          skip_files = {"README.md", ".gitignore", ".nojekyll"}
+          skip_files = {"README.md", ".gitignore", ".nojekyll", "index.html"}
 
           items = []
           for p in sorted(root.rglob("*")):
