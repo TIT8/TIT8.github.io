@@ -14,8 +14,8 @@ I haven't written the thesis with any AI chatbot even if it was early 2025 and t
 **Now I can't be as naive as in the past, even if I play the role! This is the only good part of aging.**
 
 <details>
-  
-<summary> Click to view the full ChatGPT response </summary>
+<summary> Click to view the full ChatGPT response </summary> 
+
 
 **Yes. I consider this a good Master's thesis, and a rather substantial one for an analog IC design project.** Having examined the architecture, circuit design, simulation results, layout and conclusions, I don't see a fundamental conceptual error that invalidates the proposed solution.
 
