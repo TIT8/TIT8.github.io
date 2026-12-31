@@ -1,0 +1,60 @@
+name: Update README file list
+
+on:
+  push:
+    branches: [ main ] # change to master or gh-pages if needed
+    paths-ignore:
+      - 'README.md'
+      - '.github/**'
+
+permissions:
+  contents: write
+
+jobs:
+  update-list:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate file list
+        shell: bash
+        run: |
+          python3 - <<'EOF'
+          import pathlib, urllib.parse
+
+          root = pathlib.Path(".")
+          skip_dirs = {".git", ".github", "node_modules"}
+          skip_files = {"README.md", ".gitignore", ".nojekyll"}
+
+          items = []
+          for p in sorted(root.rglob("*")):
+              if not p.is_file():
+                  continue
+              parts = p.parts
+              if any(part in skip_dirs for part in parts):
+                  continue
+              rel = p.as_posix()
+              if rel in skip_files:
+                  continue
+              encoded = urllib.parse.quote(rel)
+              items.append(f"- [{rel}]({encoded})")
+
+          block = "\n".join(items) if items else "_No files found._"
+          readme_path = root / "README.md"
+          text = readme_path.read_text(encoding="utf-8")
+
+          start = "<!-- FILE_LIST:START -->"
+          end = "<!-- FILE_LIST:END -->"
+          if start in text and end in text:
+              before = text.split(start)[0] + start + "\n"
+              after = "\n" + end + text.split(end)[1]
+              readme_path.write_text(before + block + after, encoding="utf-8")
+          EOF
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git diff --staged --quiet || git commit -m "chore: update file list in README"
+          git push
