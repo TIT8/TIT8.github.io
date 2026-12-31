@@ -13,7 +13,7 @@ I haven't written the thesis with any AI chatbot even if it was early 2025 and t
 
 **Now I can't be as naive as in the past, even if I play the role! This is the only good part of aging.**
 
-<details>
+<details markdown="1">
 <summary> Click to view the full ChatGPT response </summary> 
 
 
